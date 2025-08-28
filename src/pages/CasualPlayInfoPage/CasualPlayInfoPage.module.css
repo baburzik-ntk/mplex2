@@ -1,0 +1,269 @@
+.infoSection {
+    padding: 80px 0 56px;
+  }
+  
+  @media (min-width: 640px) {
+    .infoSection {
+      padding: 88px 0 32px;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .infoSection {
+      padding-top: 140px;
+    }
+  }
+  
+  .infoContainer {
+    max-width: 1056px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  @media (min-width: 640px) {
+    .infoContainer {
+      padding: 0 32px;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .infoContainer {
+      padding: 0;
+    }
+  }
+  
+  .backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--gray-300);
+    background: white;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: hsl(var(--foreground));
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .backButton:hover {
+    border-color: var(--gray-600);
+    background: var(--background-hover);
+  }
+  
+  .pageTitle {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px;
+    letter-spacing: -1.2px;
+    color: rgb(24 24 27);
+    margin-bottom: 32px;
+  }
+  
+  @media (min-width: 640px) {
+    .pageTitle {
+      font-size: 36px;
+      line-height: 40px;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .pageTitle {
+      font-size: 48px;
+      line-height: 52px;
+    }
+  }
+  
+  .infoCard {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08), 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  }
+  
+  .infoGrid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 32px;
+  }
+  
+  @media (min-width: 768px) {
+    .infoGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  .infoCardTitle {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  
+  .infoCardContent {
+    font-size: 12px;
+    line-height: 18px;
+    color: hsl(var(--foreground-muted));
+  }
+  
+  .overviewRow {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  
+  .overviewLabel {
+    font-weight: 600;
+  }
+  
+  .scheduleCard {
+    padding: 12px;
+    border-radius: 4px;
+  }
+  
+  .scheduleTitle {
+    font-weight: 600;
+  }
+  
+  .scheduleDescription {
+    font-size: 11px;
+    color: hsl(var(--foreground-muted));
+  }
+  
+  .processGrid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  @media (min-width: 768px) {
+    .processGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  .processCard {
+    text-align: center;
+  }
+  
+  .processNumber {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  
+  .processTitle {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  
+  .processDescription {
+    font-size: 11px;
+    color: hsl(var(--foreground-muted));
+  }
+  
+  .modesSubtitle, .benefitsSubtitle {
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  
+  .infoList {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .infoList li {
+    font-size: 11px;
+    line-height: 16px;
+    margin-bottom: 8px;
+    padding-left: 12px;
+    position: relative;
+  }
+  
+  .infoList li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent-orange);
+  }
+  
+  .packageGrid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  @media (min-width: 768px) {
+    .packageGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  .packageCard {
+    text-align: center;
+    padding: 24px;
+    border-radius: 4px;
+  }
+  
+  .packageTitle {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .packagePrice {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  
+  .packageDescription {
+    font-size: 11px;
+    color: hsl(var(--foreground-muted));
+    margin-bottom: 16px;
+  }
+  
+  .ctaButton {
+    width: 100%;
+    padding: 12px 24px;
+    border: 1px solid var(--gray-800);
+    background: var(--background-hover);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .ctaButton:hover {
+    background: var(--gray-800);
+    color: white;
+  }
+  
+  .ctaBlue {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+  }
+  
+  .ctaBlue:hover {
+    background: #0052cc;
+  }
+  
+  .ctaGreen {
+    background: var(--accent-green);
+    color: white;
+    border-color: var(--accent-green);
+  }
+  
+  .ctaGreen:hover {
+    background: #15803d;
+  }
+  
+  .registrationNote {
+    font-size: 11px;
+    color: hsl(var(--foreground-muted));
+  }

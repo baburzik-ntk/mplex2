@@ -1,0 +1,576 @@
+/* frontend/src/pages/AuthPage/AuthPage.module.css - Enhanced styles */
+
+/* Existing styles... */
+.infoSection {
+  padding: 80px 0 56px;
+}
+
+@media (min-width: 640px) {
+  .infoSection {
+    padding: 88px 0 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .infoSection {
+    padding-top: 140px;
+  }
+}
+
+.infoContainer {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 640px) {
+  .infoContainer {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .infoContainer {
+    padding: 0;
+  }
+}
+
+.infoCard {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08), 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.authHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.authTitle {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -1.2px;
+  color: rgb(24 24 27);
+  margin-bottom: 16px;
+}
+
+.authDescription {
+  font-size: 12px;
+  line-height: 18px;
+  color: hsl(var(--foreground-muted));
+}
+
+/* NEW: Mode Toggle Styles */
+.modeToggle {
+  display: flex;
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.toggleButton {
+  flex: 1;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  color: #6b7280;
+}
+
+.toggleButton.active {
+  background: white;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggleButton:hover:not(.active) {
+  color: #374151;
+}
+
+/* NEW: Error Alert Styles */
+.errorAlert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.errorTitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #dc2626;
+  margin-bottom: 8px;
+}
+
+.errorMessage {
+  font-size: 13px;
+  color: #7f1d1d;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.errorDetails {
+  margin: 8px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.errorDetails li {
+  font-size: 12px;
+  color: #991b1b;
+  margin-bottom: 4px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.errorDetails li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #dc2626;
+}
+
+/* NEW: Honeypot Fields (Hidden) */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.honeypot input {
+  width: 1px;
+  height: 1px;
+  border: none;
+  background: transparent;
+}
+
+/* Form Styles */
+.formContainer {
+  position: relative;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.formLabel {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--foreground));
+}
+
+.formInput {
+  padding: 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  transition: border-color 0.3s ease;
+  background: white;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(254, 122, 47, 0.1);
+}
+
+.formInput:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* NEW: reCAPTCHA Notice */
+.captchaNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.captchaIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.captchaText {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.captchaText a {
+  color: var(--accent-orange);
+  text-decoration: none;
+}
+
+.captchaText a:hover {
+  text-decoration: underline;
+}
+
+/* Enhanced Button Styles */
+.ctaButton {
+  width: 100%;
+  padding: 12px 24px;
+  border: 1px solid var(--gray-800);
+  background: var(--background-hover);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaButton:hover:not(:disabled) {
+  background: var(--gray-800);
+  color: white;
+}
+
+.ctaButton:disabled {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.ctaOrange {
+  background: var(--accent-orange);
+  color: white;
+  border-color: var(--accent-orange);
+}
+
+.ctaOrange:hover:not(:disabled) {
+  background: #e63e00;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(254, 122, 47, 0.4);
+}
+
+.ctaOrange:disabled {
+  background: #fed7aa;
+  border-color: #fed7aa;
+  color: #9ca3af;
+  transform: none;
+  box-shadow: none;
+}
+
+/* NEW: Loading Animation */
+.loadingText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Waiver Styles */
+.waiverGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+}
+
+.waiverGroup input[type="checkbox"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.waiverLabel {
+  font-size: 11px;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+.waiverLink {
+  color: var(--accent-orange);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.waiverLink:hover {
+  text-decoration: underline;
+}
+
+/* Login Prompt */
+.loginPrompt {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.loginText {
+  font-size: 11px;
+  color: hsl(var(--foreground-muted));
+}
+
+.loginLink {
+  color: var(--accent-orange);
+  margin-left: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.loginLink:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .infoCard {
+    padding: 20px;
+  }
+  
+  .authTitle {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  
+  .modeToggle {
+    margin-bottom: 20px;
+  }
+  
+  .toggleButton {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+  
+  .errorAlert {
+    padding: 12px;
+  }
+  
+  .captchaNotice {
+    padding: 10px;
+  }
+  
+  .captchaText {
+    font-size: 9px;
+  }
+}
+
+/* Focus states for accessibility */
+.formInput:focus,
+.ctaButton:focus,
+.toggleButton:focus {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .errorAlert {
+    border-width: 2px;
+  }
+  
+  .captchaNotice {
+    border-width: 2px;
+  }
+  
+  .formInput {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ctaButton,
+  .toggleButton,
+  .formInput {
+    transition: none;
+  }
+  
+  .spinner {
+    animation: none;
+  }
+  
+  .ctaOrange:hover:not(:disabled) {
+    transform: none;
+  }
+
+  /* Add these styles to your AuthPage.module.css file */
+
+/* Error state for form inputs */
+.formInputError {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+  background-color: #fef2f2 !important;
+}
+
+.formInputError:focus {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+}
+
+/* Error state for waiver group */
+.waiverGroupError {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+/* Field error text styling */
+.fieldError {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Success state for inputs (optional) */
+.formInputSuccess {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1) !important;
+}
+
+/* Better error alert styling */
+.errorAlert {
+  background: linear-gradient(135deg, #fef2f2 0%, #fdf2f2 100%);
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
+}
+
+.errorTitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #dc2626;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.errorMessage {
+  font-size: 13px;
+  color: #7f1d1d;
+  line-height: 1.5;
+}
+
+/* Loading state improvements */
+.formInput:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ctaButton:disabled {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  color: #9ca3af !important;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* CAPTCHA loading indicator */
+.captchaLoading {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+}
+
+.captchaReady {
+  background: #d1ecf1;
+  border: 1px solid #bee5eb;
+  color: #0c5460;
+}
+
+/* Responsive error handling */
+@media (max-width: 640px) {
+  .errorAlert {
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .errorTitle {
+    font-size: 11px;
+  }
+  
+  .errorMessage {
+    font-size: 12px;
+  }
+  
+  .fieldError {
+    font-size: 11px;
+  }
+}
+
+/* Animation for error states */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.formInputError {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Focus ring for accessibility */
+.formInput:focus,
+.ctaButton:focus {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.formInputError:focus {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+}

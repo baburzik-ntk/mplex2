@@ -1,0 +1,965 @@
+/* Enhanced ClassRegistrationPage.module.css - Parent-Friendly UI/UX */
+
+/* ===================================
+   BASE LAYOUT & COLORS
+   =================================== */
+
+.registrationPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 80px 0 40px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===================================
+   ENHANCED HEADER SECTION
+   =================================== */
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: color 0.3s ease;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.backButton:hover {
+  color: var(--accent-orange);
+  transform: translateX(-2px);
+}
+
+.pageTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.timeRemaining {
+  margin-top: 8px;
+}
+
+.timeEstimate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(var(--accent-green-rgb), 0.1);
+  color: var(--accent-green);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===================================
+   SESSION SUMMARY CARD
+   =================================== */
+
+.sessionSummary {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.02), rgba(255, 107, 53, 0.05));
+  border: 2px solid rgba(255, 107, 53, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sessionSummary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue));
+}
+
+.sessionIcon {
+  font-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 12px;
+  width: 80px;
+  height: 80px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.sessionInfo {
+  flex: 1;
+}
+
+.sessionInfo h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+}
+
+.sessionDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.sessionDetails span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: var(--gray-700);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sessionPrice {
+  color: var(--accent-orange) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+}
+
+.trustBadge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 102, 255, 0.05);
+  border: 1px solid rgba(0, 102, 255, 0.1);
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trustIcon {
+  font-size: 24px;
+}
+
+.trustText div:first-child {
+  font-weight: 700;
+}
+
+/* ===================================
+   ENHANCED PROGRESS SECTION
+   =================================== */
+
+.progressSection {
+  margin-bottom: 32px;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.progressHeader h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.saveProgress {
+  background: none;
+  border: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.saveProgress:hover {
+  background: var(--accent-blue);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-orange));
+  border-radius: 6px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.progressFill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.stepMarkers {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 0 6px;
+}
+
+.stepMarker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f8fafc;
+  color: var(--gray-600);
+  transition: all 0.3s ease;
+  z-index: 2;
+  border: 2px solid #e2e8f0;
+}
+
+.stepMarker.completed {
+  background: var(--accent-green);
+  color: white;
+  transform: scale(1.1);
+}
+
+.stepMarker.active {
+  background: var(--accent-orange);
+  color: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+}
+
+.stepMarker.pending {
+  background: #ffffff;
+  color: var(--gray-500);
+  border: 2px solid #e2e8f0;
+}
+
+.progressText {
+  text-align: center;
+  font-size: 14px;
+  color: var(--gray-600);
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===================================
+   ENHANCED STEP CONTENT
+   =================================== */
+
+.stepContent {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.02);
+  position: relative;
+}
+
+.stepContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-blue));
+  border-radius: 16px 16px 0 0;
+}
+
+.step {
+  min-height: 400px;
+}
+
+.stepHeader {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.stepHeader h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stepDescription {
+  color: var(--gray-600);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.sectionDivider {
+  margin: 32px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.sectionDivider h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.sectionNote {
+  color: var(--gray-600);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ===================================
+   ENHANCED FORM STYLING
+   =================================== */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .formGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.formGroup label {
+  font-weight: 600;
+  color: var(--gray-900);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.formGroup label::after {
+  content: "*";
+  color: var(--accent-orange);
+  font-weight: 700;
+}
+
+.optional {
+  color: var(--gray-500);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.formGroup input.valid,
+.formGroup select.valid {
+  border-color: var(--accent-green);
+  background: rgba(22, 163, 74, 0.01);
+}
+
+.formGroup input.error,
+.formGroup select.error,
+.formGroup textarea.error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.01);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.05);
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* Form Field States */
+.errorText {
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.errorText::before {
+  content: "⚠️";
+  font-size: 14px;
+}
+
+.successText {
+  color: var(--accent-green);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.infoText {
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.infoText::before {
+  content: "ℹ️";
+}
+
+.helpText {
+  color: var(--gray-500);
+  font-size: 12px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ===================================
+   PERMISSIONS SECTION
+   =================================== */
+
+.permissionsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.permissionGroup {
+  background: rgba(0, 102, 255, 0.01);
+  border: 2px solid rgba(0, 102, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.permissionGroup:hover {
+  border-color: rgba(0, 102, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.permissionGroup h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent-orange);
+}
+
+.checkboxContent {
+  flex: 1;
+}
+
+.checkboxTitle {
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.checkboxDescription {
+  color: var(--gray-600);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.communicationOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coppaNotice {
+  background: rgba(255, 193, 7, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.coppaNotice p {
+  margin: 0;
+  color: #b45309;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.legalLinks {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.legalLinks p {
+  margin-bottom: 16px;
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+.linkGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.linkButton {
+  background: none;
+  border: 2px solid var(--accent-blue);
+  color: var(--accent-blue);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.linkButton:hover {
+  background: var(--accent-blue);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* ===================================
+   NAVIGATION BUTTONS
+   =================================== */
+
+.navigationButtons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  min-height: 56px;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ea580c, #dc2626);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.primaryButton:disabled {
+  background: var(--gray-300);
+  color: var(--gray-500);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.submitButton {
+  background: linear-gradient(135deg, var(--accent-green), #15803d);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #15803d, #166534);
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+}
+
+.secondaryButton {
+  background: #ffffff;
+  color: var(--gray-700);
+  border: 2px solid #e2e8f0;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  min-height: 56px;
+}
+
+.secondaryButton:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: var(--gray-900);
+  transform: translateY(-1px);
+}
+
+/* ===================================
+   HELP SECTION
+   =================================== */
+
+.helpSection {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.02), rgba(22, 163, 74, 0.02));
+  border: 1px solid rgba(0, 102, 255, 0.05);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.helpSection h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 24px;
+}
+
+.helpOptions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .helpOptions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.helpOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.helpOption:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.helpIcon {
+  font-size: 24px;
+}
+
+.helpTitle {
+  font-weight: 700;
+  color: var(--gray-900);
+  font-size: 14px;
+}
+
+.helpText {
+  color: var(--accent-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===================================
+   LOADING STATES
+   =================================== */
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f1f5f9;
+  border-top: 4px solid var(--accent-orange);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  
+  .sessionSummary {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .sessionDetails {
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .sessionDetails span {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  
+  .stepContent {
+    padding: 24px 20px;
+  }
+  
+  .stepHeader h3 {
+    font-size: 20px;
+  }
+  
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .navigationButtons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    margin: 0;
+  }
+  
+  .permissionGroup {
+    padding: 16px;
+  }
+  
+  .checkboxLabel {
+    font-size: 13px;
+  }
+  
+  .progressHeader {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  
+  .progressHeader h3 {
+    font-size: 18px;
+    text-align: center;
+  }
+  
+  .trustBadge {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sessionInfo h2 {
+    font-size: 18px;
+  }
+  
+  .sessionDetails {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stepContent {
+    padding: 20px 16px;
+  }
+  
+  .stepHeader h3 {
+    font-size: 18px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea {
+    padding: 12px 14px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .stepMarkers {
+    padding: 0 2px;
+  }
+  
+  .stepMarker {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea {
+    border-width: 3px;
+  }
+  
+  .formGroup input:focus,
+  .formGroup select:focus,
+  .formGroup textarea:focus {
+    border-width: 4px;
+  }
+  
+  .stepMarker {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .progressFill,
+  .primaryButton,
+  .secondaryButton,
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea,
+  .permissionGroup,
+  .helpOption,
+  .stepMarker {
+    transition: none;
+  }
+  
+  .spinner {
+    animation: none;
+  }
+  
+  .progressFill::after {
+    animation: none;
+  }
+}
+

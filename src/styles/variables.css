@@ -1,0 +1,134 @@
+/* CSS Variables */
+:root {
+    /* Gray Scale */
+    --gray-50: #fafafa;
+    --gray-100: #f4f4f5;
+    --gray-200: #e4e4e7;
+    --gray-300: #d4d4d8;
+    --gray-400: #a1a1aa;
+    --gray-500: #71717a;
+    --gray-600: #52525b;
+    --gray-700: #3f3f46;
+    --gray-800: #27272a;
+    --gray-900: #18181b;
+    
+    /* Semantic Colors */
+    --foreground: 240 10% 3.9%;
+    --foreground-muted: 240 3.8% 46.1%;
+    --background: 0 0% 100%;
+    --background-muted: 240 4.8% 95.9%;
+    --background-hover: #f4f4f5;
+    
+    /* Accent Colors */
+    --accent-orange: #ff4500;
+    --accent-blue: #0066ff;
+    --accent-red: #dc2626;
+    --accent-green: #16a34a;
+    
+    /* Base Colors */
+    --white: 0 0% 100%;
+    --black: 0 0% 0%;
+    --brand: hsl(160, 100%, 26%);
+    
+    /* Primitives Neutral */
+    --primitives-neutral-900: #0b0b0b;
+    --primitives-neutral-800: #121212;
+    --primitives-neutral-700: #232323;
+    --primitives-neutral-600: #333;
+    --primitives-neutral-500: #707070;
+    --primitives-neutral-400: #828283;
+    --primitives-neutral-300: #d3d3d4;
+    --primitives-neutral-200: #f5f5f5;
+    --primitives-neutral-100: #fff;
+    
+    /* Neutral HSL */
+    --neutral-50: 0 0% 98%;
+    --neutral-100: 0 0% 96.1%;
+    --neutral-200: 0 0% 89.8%;
+    --neutral-300: 0 0% 83.1%;
+    --neutral-400: 0 0% 63.9%;
+    --neutral-500: 0 0% 42.1%;
+    --neutral-600: 0 0% 28.2%;
+    --neutral-700: 0 0% 20%;
+    --neutral-800: 0 0% 12%;
+    --neutral-900: 0 0% 7%;
+    --neutral-950: 0 0% 4.5%;
+    
+    /* Color Palette - Red */
+    --red-50: 0 85.7% 97.3%;
+    --red-100: 0 93.3% 94.1%;
+    --red-200: 0 96.3% 89.4%;
+    --red-300: 0 93.5% 81.8%;
+    --red-400: 0 90.6% 70.8%;
+    --red-500: 0 84.2% 60.2%;
+    --red-600: 0 72.2% 50.6%;
+    --red-700: 0 73.7% 41.8%;
+    --red-800: 0 70% 35.3%;
+    --red-900: 0 62.8% 30.6%;
+    --red-950: 0 74.7% 15.5%;
+    
+    /* Color Palette - Orange */
+    --orange-50: 33 100% 96.5%;
+    --orange-100: 34 100% 91.8%;
+    --orange-200: 32 97.7% 83.1%;
+    --orange-300: 31 97.2% 72.4%;
+    --orange-400: 27 96% 61%;
+    --orange-500: 25 95% 53.1%;
+    --orange-600: 21 90.2% 48.2%;
+    --orange-700: 17 88.3% 40.4%;
+    --orange-800: 15 79.1% 33.7%;
+    --orange-900: 15 75% 28.4%;
+    --orange-950: 9 80% 15.3%;
+    
+    /* Color Palette - Yellow */
+    --yellow-50: 55 91.7% 95.3%;
+    --yellow-100: 55 96.7% 88%;
+    --yellow-200: 53 98.2% 76.9%;
+    --yellow-300: 50 97.8% 63.5%;
+    --yellow-400: 48 96% 53.3%;
+    --yellow-500: 45 93.4% 47.5%;
+    --yellow-600: 41 96.1% 40.4%;
+    --yellow-700: 35 91.7% 32.9%;
+    --yellow-800: 32 81% 28.8%;
+    --yellow-900: 28 72.5% 25.7%;
+    --yellow-950: 26 83.3% 14.1%;
+    
+    /* Color Palette - Green */
+    --green-50: 138 76.5% 96.7%;
+    --green-100: 140 84.2% 92.5%;
+    --green-200: 141 78.9% 85.1%;
+    --green-300: 141 76.6% 73.1%;
+    --green-400: 141 69.2% 58%;
+    --green-500: 142 70.6% 45.3%;
+    --green-600: 142 76% 36.3%;
+    --green-700: 142 72.2% 29%;
+    --green-800: 142 69.8% 23.9%;
+    --green-900: 143 61% 20.1%;
+    --green-950: 144 60.9% 12%;
+    
+    /* Color Palette - Blue */
+    --blue-50: 214 100% 97%;
+    --blue-100: 214 94.6% 92.7%;
+    --blue-200: 213 96.9% 87.3%;
+    --blue-300: 212 96.4% 78.4%;
+    --blue-400: 213 94.8% 67.3%;
+    --blue-500: 217 91.2% 59.8%;
+    --blue-600: 221 83.2% 53.3%;
+    --blue-700: 224 76.3% 48%;
+    --blue-800: 226 71.4% 40.8%;
+    --blue-900: 224 64.3% 32.9%;
+    --blue-950: 226 55.3% 18%;
+    
+    /* Color Palette - Purple/Fuchsia */
+    --fuchsia-50: 289 100% 97.8%;
+    --fuchsia-100: 287 100% 95.5%;
+    --fuchsia-200: 288 95.8% 90.6%;
+    --fuchsia-300: 291 93.1% 82.9%;
+    --fuchsia-400: 292 91.4% 72.5%;
+    --fuchsia-500: 292 84.1% 60.6%;
+    --fuchsia-600: 293 69.5% 48.8%;
+    --fuchsia-700: 295 72.4% 39.8%;
+    --fuchsia-800: 295 70% 32.9%;
+    --fuchsia-900: 296 63.6% 28%;
+    --fuchsia-950: 297 56.8% 16.5%;
+  }

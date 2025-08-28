@@ -1,0 +1,245 @@
+/* Division Tabs */
+.divisionTabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--gray-300);
+}
+
+.divisionTab {
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.divisionTab:hover {
+  background: var(--background-hover);
+}
+
+.divisionTab.active {
+  border-bottom-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+/* Leaderboard */
+.leaderboardContainer {
+  background: white;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.leaderboardHeader {
+  display: grid;
+  grid-template-columns: 60px 200px 80px 80px 80px 80px 120px;
+  background: var(--background-muted);
+  border-bottom: 1px solid var(--gray-300);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Global view with division column */
+.leaderboardHeader.global {
+  grid-template-columns: 60px 200px 80px 60px 80px 60px 90px 100px;
+}
+
+.leaderboardCol {
+  padding: 12px 8px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--gray-200);
+}
+
+.leaderboardCol:last-child {
+  border-right: none;
+}
+
+.leaderboardRow {
+  display: grid;
+  grid-template-columns: 60px 200px 80px 80px 80px 80px 120px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+/* Global view with division column */
+.leaderboardRow.global {
+  grid-template-columns: 60px 200px 80px 60px 80px 60px 90px 100px;
+}
+
+.leaderboardRow:hover {
+  background: var(--background-hover);
+  transform: translateX(4px);
+}
+
+.leaderboardRow:last-child {
+  border-bottom: none;
+}
+
+.rankBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  background: var(--gray-200);
+  color: var(--gray-700);
+}
+
+.rankBadge.gold {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #b45309;
+}
+
+.rankBadge.silver {
+  background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+  color: #374151;
+}
+
+.rankBadge.bronze {
+  background: linear-gradient(135deg, #cd7f32, #d4894a);
+  color: white;
+}
+
+.pilotInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pilotName {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.pilotBadges {
+  display: flex;
+  gap: 4px;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.rating {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.ratingHigh {
+  color: var(--accent-orange);
+}
+
+.ratingMid {
+  color: var(--accent-blue);
+}
+
+.wins {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.losses {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.winRate {
+  font-weight: 600;
+}
+
+.winRate.high {
+  color: var(--accent-green);
+}
+
+.winRate.mid {
+  color: var(--accent-blue);
+}
+
+.streak {
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+.winStreak {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--accent-green);
+}
+
+.lossStreak {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--accent-red);
+}
+
+.matchTime {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.lastActive {
+  font-size: 10px;
+  color: var(--gray-600);
+}
+
+.divisionBadge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Responsive Leaderboard */
+@media (max-width: 768px) {
+  .leaderboardHeader,
+  .leaderboardRow {
+    grid-template-columns: 40px 1fr 60px 50px;
+  }
+  
+  .leaderboardHeader.global,
+  .leaderboardRow.global {
+    grid-template-columns: 40px 1fr 60px 50px;
+  }
+  
+  .leaderboardCol:nth-child(n+5) {
+    display: none;
+  }
+  
+  .divisionTabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .divisionTabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .divisionTab {
+    padding: 8px 16px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}

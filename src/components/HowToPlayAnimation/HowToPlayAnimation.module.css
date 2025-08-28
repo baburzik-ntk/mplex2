@@ -1,0 +1,881 @@
+/* HowToPlayAnimation.module.css - Using Nominal Design System with Dark Borders */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--foreground);
+  font-family: var(--font-jetbrains-mono), JetBrains Mono, ui-monospace, SFMono-Regular, 
+               Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  position: relative;
+}
+
+/* Bottom Controls */
+.bottomControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Top Tutorial Section - Always Visible */
+.tutorialContainerTop {
+  margin-bottom: 2.5rem;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(135deg, var(--background-active) 0%, var(--background-muted) 50%, var(--background-active) 100%);
+  border: 3px solid var(--brand);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.tutorialContainerTop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: shimmer 4s infinite;
+}
+
+.tutorialContainerTop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.tutorialLabelTop {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.tutorialTextTop {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.playButton {
+  padding: 1rem 2rem;
+  background: var(--button-primary-background);
+  border: 2px solid var(--button-primary-border);
+  border-radius: 8px;
+  color: var(--button-primary-foreground);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.playButton:hover {
+  background: var(--button-primary-background-hover);
+  border-color: var(--button-primary-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.playButton.playing {
+  background: var(--status-error);
+  border-color: var(--status-error);
+  color: white;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
+}
+
+/* Phase Indicator */
+.phaseIndicator {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.phaseStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--background-muted);
+  transition: all 0.15s ease;
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.phaseStep:hover {
+  background: var(--background-hover);
+  border-color: var(--border-hover);
+}
+
+.phaseStep.active {
+  background: var(--background-active);
+  border-color: var(--phase-color, var(--border-active));
+  box-shadow: 0 0 0 1px var(--phase-color, var(--border-active));
+  transform: scale(1.02);
+}
+
+.phaseIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.phaseTitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Game Area */
+.gameArea {
+  min-height: 500px;
+  position: relative;
+}
+
+.phaseContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+/* Programming Phase */
+.programmingPhase {
+  width: 100%;
+  max-width: 900px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--background-muted);
+  border: 1px solid var(--border);
+}
+
+.timerText {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground-active);
+  min-width: 60px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerBar {
+  flex: 1;
+  height: 4px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.timerProgress {
+  height: 100%;
+  background: var(--accent-orange);
+  transition: width 0.1s ease;
+}
+
+.cardSection {
+  width: 100%;
+}
+
+.sectionTitle {
+  margin-bottom: 1.5rem;
+  color: var(--foreground-title);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  background: var(--background);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  user-select: none;
+  min-height: 120px;
+}
+
+/* Box-style cards with DARK BORDERS */
+.cardBox {
+  background: var(--background);
+  border: 3px solid #374151; /* Dark gray border */
+  border-radius: 8px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  min-height: 140px;
+  backdrop-filter: blur(10px);
+  transition: all 0.15s ease;
+}
+
+.cardBox:hover {
+  background: var(--background-hover);
+  border-color: #111827; /* Very dark border on hover */
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.cardBox:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cardBox.selected {
+  background: var(--background-active);
+  border-color: #1d4ed8; /* Dark blue border for selected */
+  box-shadow: 
+    0 0 0 2px #1d4ed8,
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Override random colors with consistent dark borders */
+.cardBox:nth-child(1),
+.cardBox:nth-child(2), 
+.cardBox:nth-child(3),
+.cardBox:nth-child(4),
+.cardBox:nth-child(5),
+.cardBox:nth-child(6),
+.cardBox:nth-child(7),
+.cardBox:nth-child(8) { 
+  border-color: #374151; /* Consistent dark gray for all cards */
+}
+
+.cardBox:nth-child(1):hover,
+.cardBox:nth-child(2):hover,
+.cardBox:nth-child(3):hover,
+.cardBox:nth-child(4):hover,
+.cardBox:nth-child(5):hover,
+.cardBox:nth-child(6):hover,
+.cardBox:nth-child(7):hover,
+.cardBox:nth-child(8):hover { 
+  border-color: #111827; /* Very dark on hover for all cards */
+}
+
+/* Make sure selected state is visible */
+.cardBox.selected:nth-child(1),
+.cardBox.selected:nth-child(2),
+.cardBox.selected:nth-child(3),
+.cardBox.selected:nth-child(4),
+.cardBox.selected:nth-child(5),
+.cardBox.selected:nth-child(6),
+.cardBox.selected:nth-child(7),
+.cardBox.selected:nth-child(8) {
+  border-color: #1d4ed8; /* Dark blue for selected state */
+}
+
+.cardIconBox {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.cardNameBox {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.cardOrder {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--accent-orange) 0%, #f97316 100%);
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.sequenceDisplay {
+  padding: 1rem;
+  background: var(--background-muted);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.sequenceTitle {
+  margin: 0 0 0.5rem 0;
+  color: var(--brand);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sequenceCards {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Mini cards with DARK BORDERS */
+.miniCard {
+  width: 140px;
+  height: 140px;
+  background: var(--background);
+  border: 3px solid #374151; /* Dark gray border */
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Override miniCard random colors with consistent dark borders */
+.miniCard:nth-child(1),
+.miniCard:nth-child(2), 
+.miniCard:nth-child(3) { 
+  border-color: #374151; /* Consistent dark gray */
+}
+
+.miniCard.player {
+  border-color: #1d4ed8; /* Dark blue for player */
+}
+
+.miniCard.enemy {
+  border-color: #dc2626; /* Dark red for enemy */
+}
+
+/* Execution Phase */
+.executionPhase {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.battlefield {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
+  background: var(--background);
+  border: 1px solid var(--brand);
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.gridCell {
+  border: 1px solid var(--border-muted);
+}
+
+.tank {
+  position: absolute;
+  font-size: 2.5rem;
+  z-index: 10;
+  transition: transform 0.5s ease;
+}
+
+.playerTank {
+  top: 30px;
+  left: 30px;
+  filter: drop-shadow(0 0 8px var(--brand));
+}
+
+.enemyTank {
+  bottom: 30px;
+  right: 30px;
+  filter: drop-shadow(0 0 8px var(--accent-orange));
+}
+
+.executionInfo {
+  text-align: center;
+}
+
+.tankSequences {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.tankSequence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tankLabel {
+  color: var(--foreground);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Battle Phase */
+.battlePhase {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.battleTimer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--background-muted);
+  border: 1px solid var(--accent-blue, #45b7d1);
+}
+
+.battleTimerText {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-blue, #45b7d1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.combatView {
+  position: relative;
+  width: 400px;
+  height: 300px;
+  margin: 0 auto;
+  background: var(--background);
+  border: 1px solid var(--accent-blue, #45b7d1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crosshair {
+  position: absolute;
+  z-index: 20;
+  color: var(--accent-blue, #45b7d1);
+}
+
+.crosshairInner {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 8px var(--accent-blue, #45b7d1));
+}
+
+.targetArea {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enemyTarget {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 8px var(--foreground));
+}
+
+.shotEffect {
+  position: absolute;
+  font-size: 2rem;
+  z-index: 15;
+  filter: drop-shadow(0 0 12px var(--accent-orange));
+}
+
+.hitIndicator {
+  position: absolute;
+  font-size: 1.25rem;
+  color: var(--status-success);
+  font-weight: 700;
+  z-index: 25;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scoreBoard {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  padding: 1rem;
+  background: var(--background-muted);
+  border: 1px solid var(--border);
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scoreValue {
+  color: var(--accent-blue, #45b7d1);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tutorial Container */
+.tutorialContainer {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--background-muted) 0%, var(--background) 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.tutorialLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.tutorialText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 1.4;
+  min-height: 1.5rem;
+}
+
+/* Enhanced Tutorial Animation */
+@keyframes tutorialFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tutorialFadeIn {
+  animation: tutorialFadeIn 0.8s ease-out;
+}
+
+/* Phase Description */
+.phaseDescription {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--background-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.phaseDescTitle {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--phase-color, var(--foreground-title));
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.phaseDescText {
+  font-size: 1.75rem; /* Same size as tutorialTextTop */
+  color: var(--foreground);
+  line-height: 1.4; /* Same line-height as tutorialTextTop */
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 600; /* Same weight as tutorialTextTop */
+}
+
+/* CSS Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinning {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes targetMoving {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(30px, -15px); }
+  50% { transform: translate(-30px, 15px); }
+  75% { transform: translate(15px, -30px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes shotAnimation {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  100% { opacity: 0; transform: scale(0) rotate(360deg); }
+}
+
+@keyframes hitAnimation {
+  0% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-30px); }
+  100% { opacity: 0; transform: translateY(-60px); }
+}
+
+@keyframes sequenceHighlight {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes scoreUpdate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tankAnimation1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(50px, 0) rotate(0deg); }
+  50% { transform: translate(50px, 50px) rotate(90deg); }
+  100% { transform: translate(100px, 50px) rotate(90deg); }
+}
+
+@keyframes tankAnimation2 {
+  0% { transform: translate(0, 0) rotate(180deg); }
+  25% { transform: translate(-50px, 0) rotate(180deg); }
+  50% { transform: translate(-50px, -50px) rotate(270deg); }
+  100% { transform: translate(-100px, -50px) rotate(270deg); }
+}
+
+/* Animation classes */
+.fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+.spinning {
+  animation: spinning 3s linear infinite;
+}
+
+.targetMoving {
+  animation: targetMoving 2.5s ease-in-out infinite;
+}
+
+.shotAnimation {
+  animation: shotAnimation 0.6s ease-out infinite;
+  animation-delay: 1s;
+}
+
+.hitAnimation {
+  animation: hitAnimation 1s ease-out infinite;
+  animation-delay: 2s;
+}
+
+.sequenceHighlight {
+  animation: sequenceHighlight 2s ease-in-out infinite;
+}
+
+.scoreUpdate {
+  animation: scoreUpdate 0.3s ease-out;
+}
+
+.tankAnimation1 {
+  animation: tankAnimation1 4s ease-in-out infinite;
+}
+
+.tankAnimation2 {
+  animation: tankAnimation2 4s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .tutorialContainerTop {
+    padding: 2rem 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+  }
+  
+  .tutorialLabelTop {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  
+  .tutorialTextTop {
+    font-size: 1.375rem;
+    min-height: 2rem;
+    line-height: 1.3;
+  }
+  
+  .bottomControls {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+  
+  .phaseIndicator {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .phaseStep {
+    min-width: 120px;
+    padding: 0.75rem;
+  }
+  
+  .cardGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .miniCard {
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    border: 3px solid #374151; /* Maintain dark border on mobile */
+  }
+  
+  .cardBox {
+    border: 3px solid #374151; /* Maintain dark border on mobile */
+  }
+  
+  .battlefield {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .combatView {
+    width: 320px;
+    height: 240px;
+  }
+  
+  .scoreBoard {
+    gap: 2rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .tankSequences {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

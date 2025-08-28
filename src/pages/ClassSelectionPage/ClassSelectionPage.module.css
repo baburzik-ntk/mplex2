@@ -1,0 +1,523 @@
+/* ClassSelectionPage.module.css - Updated for tabular layout */
+
+.classSelectionPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 32px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.backButton {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.pageTitle {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 16px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pageDescription {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Filters Section */
+.filtersSection {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 48px;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.filterGroup {
+  margin-bottom: 24px;
+}
+
+.filterGroup:last-child {
+  margin-bottom: 0;
+}
+
+.filterLabel {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+}
+
+/* Tabular Class Type Selector */
+.classTypeTable {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.typeTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--gray-200);
+}
+
+.typeTable th {
+  background: var(--gray-50);
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gray-900);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.typeTable td {
+  padding: 16px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.typeTable tr:last-child td {
+  border-bottom: none;
+}
+
+.selectedRow {
+  background: rgba(255, 107, 53, 0.05);
+}
+
+.selectButton {
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.selectButton:hover {
+  background: var(--gray-200);
+}
+
+.selectButton.active {
+  background: var(--accent-orange);
+  color: white;
+  border-color: var(--accent-orange);
+}
+
+/* Day Filter */
+.dayFilter {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  color: var(--gray-900);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.dayFilter:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+}
+
+/* Class Info Section */
+.classInfoSection {
+  margin-bottom: 48px;
+}
+
+.classInfoCard {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.classInfoCard h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 8px 0;
+}
+
+.classInfoCard p {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* Sessions Table */
+.sessionsTableContainer {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 48px;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.sessionsTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.sessionsTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--gray-200);
+  min-width: 800px;
+}
+
+.sessionsTable th {
+  background: var(--gray-50);
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gray-900);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.sessionsTable td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.sessionRow:last-child td {
+  border-bottom: none;
+}
+
+.sessionRow:hover {
+  background: var(--gray-50);
+}
+
+.classTypeCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.className {
+  font-weight: 600;
+  color: var(--gray-900);
+  font-size: 14px;
+}
+
+.classAge {
+  font-size: 14px;
+  color: var(--gray-600);
+}
+
+.priceCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-orange);
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: var(--gray-500);
+  text-decoration: line-through;
+}
+
+.availabilityBadge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.availabilityBadge.available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.availabilityBadge.almostFull {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.availabilityBadge.full {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tableSelectButton {
+  background: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  min-width: 70px;
+}
+
+.tableSelectButton:hover:not(.disabled) {
+  background: var(--accent-orange-dark);
+}
+
+.tableSelectButton.disabled {
+  background: var(--gray-300);
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+
+/* Loading States */
+.loadingContainer {
+  text-align: center;
+  padding: 80px 24px;
+  color: white;
+}
+
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 24px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loadingContainer p {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Error States */
+.errorContainer {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.errorMessage {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.errorMessage p {
+  color: #991b1b;
+  margin: 0 0 16px 0;
+  font-weight: 500;
+}
+
+.retryButton {
+  background: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.retryButton:hover {
+  background: var(--accent-orange-dark);
+}
+
+/* No Sessions */
+.noSessions {
+  text-align: center;
+  padding: 80px 24px;
+  color: white;
+}
+
+.noSessions h3 {
+  color: white;
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.noSessions p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Info Section */
+.infoSection {
+  background: white;
+  border-radius: 16px;
+  padding: 48px 32px;
+  border: 1px solid var(--gray-200);
+}
+
+.infoTitle {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 32px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 640px) {
+  .infoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .infoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.infoItem {
+  text-align: center;
+}
+
+.infoItem h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+}
+
+.infoItem p {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filtersSection {
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  
+  .sessionsTableContainer {
+    padding: 24px;
+    overflow-x: auto;
+  }
+  
+  .sessionsTable {
+    min-width: 700px;
+  }
+  
+  .sessionsTable th,
+  .sessionsTable td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+  
+  .className {
+    font-size: 12px;
+  }
+  
+  .classAge {
+    font-size: 10px;
+  }
+  
+  .price {
+    font-size: 14px;
+  }
+  
+  .tableSelectButton {
+    padding: 6px 12px;
+    font-size: 11px;
+    min-width: 60px;
+  }
+  
+  .infoSection {
+    padding: 32px 24px;
+  }
+  
+  .infoGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageTitle {
+    font-size: 32px;
+  }
+  
+  .pageDescription {
+    font-size: 16px;
+  }
+  
+  .sessionsTable {
+    min-width: 600px;
+  }
+  
+  .sessionsTable th,
+  .sessionsTable td {
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+}

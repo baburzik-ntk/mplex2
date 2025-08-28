@@ -1,0 +1,324 @@
+/* frontend/src/components/GameOverviewSection/GameOverviewSection.module.css - No Tab Navigation */
+
+.section {
+  padding: 120px 0;
+  position: relative;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+}
+
+.sectionBorderTop {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--border)) 10%,
+    hsl(var(--border)) 90%,
+    transparent
+  );
+  margin-bottom: 80px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding: 0;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.labelWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.labelWrapper > div:first-child {
+  font-size: 24px;
+}
+
+.label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--foreground-muted));
+}
+
+.title {
+  font-family: "Inter", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 48px;
+  }
+}
+
+.battleGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+  .battleGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .battleGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.battlePhaseCard {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.battlePhaseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.battlePhaseCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b35, #f7931e, #1e40af, #dc2626);
+  background-size: 300% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.battlePhaseNumber {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.battlePhaseTitle {
+  font-family: "Inter", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+}
+
+.battlePhaseDescription {
+  font-size: 16px;
+  line-height: 1.6;
+  color: hsl(var(--foreground-muted));
+  margin: 0 0 24px 0;
+}
+
+.battleFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.battleFeatures li {
+  font-size: 14px;
+  line-height: 1.5;
+  color: hsl(var(--foreground-muted));
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.battleFeatures li:last-child {
+  margin-bottom: 0;
+}
+
+.battleFeatures li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.highlightBox {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlightBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.highlightAmount {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.highlightLabel {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.sectionBorder {
+  position: absolute;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    hsl(var(--border)) 10%,
+    hsl(var(--border)) 90%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.borderLeft {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.borderRight {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+/* Color variants for numbers */
+.textOrange {
+  color: #ff6b35;
+  background: rgba(255, 107, 53, 0.1);
+}
+
+.textBlue {
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.1);
+}
+
+.textRed {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  .header {
+    margin-bottom: 60px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .battleGrid {
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .battlePhaseCard {
+    padding: 32px;
+  }
+
+  .battlePhaseTitle {
+    font-size: 20px;
+  }
+
+  .highlightBox {
+    padding: 24px;
+  }
+
+  .highlightAmount {
+    font-size: 24px;
+  }
+}

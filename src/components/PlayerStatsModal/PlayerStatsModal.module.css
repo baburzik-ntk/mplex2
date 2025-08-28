@@ -1,0 +1,382 @@
+/* frontend/src/components/PlayerStatsModal/PlayerStatsModal.module.css */
+
+/* Player Stats Modal Container */
+.playerModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.playerModal.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal Content */
+.playerModalContent {
+  background: white;
+  padding: 32px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--gray-300);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Header Section */
+.playerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-300);
+}
+
+.playerTitle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.playerAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  font-weight: 800;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.playerDetails h2 {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--gray-900);
+}
+
+/* Badges */
+.playerBadges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--accent-orange);
+  color: white;
+}
+
+/* Stats Grid */
+.playerStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.playerStatCard {
+  text-align: center;
+  padding: 20px 16px;
+  background: var(--background-muted);
+  border-radius: 4px;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+}
+
+.playerStatCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border-color: var(--gray-300);
+}
+
+.playerStatNumber {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.playerStatLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(var(--foreground-muted));
+  font-weight: 600;
+}
+
+/* Match History */
+.matchHistory {
+  margin-top: 24px;
+}
+
+.matchHistory h3 {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--gray-900);
+}
+
+.matchItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--gray-200);
+  margin-bottom: 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.matchItem:hover {
+  background: var(--background-hover);
+  border-color: var(--gray-300);
+  transform: translateX(4px);
+}
+
+.matchResult {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matchOutcome {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.matchOutcome.win {
+  background: var(--accent-green);
+  color: white;
+}
+
+.matchOutcome.loss {
+  background: var(--accent-red);
+  color: white;
+}
+
+.matchDetails {
+  flex: 1;
+}
+
+.matchOpponent {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: var(--gray-900);
+}
+
+.matchScore {
+  font-size: 12px;
+  color: hsl(var(--foreground-muted));
+}
+
+.matchMeta {
+  text-align: right;
+  font-size: 11px;
+  color: hsl(var(--foreground-muted));
+}
+
+/* Close Button */
+.closeModal {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--gray-600);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.closeModal:hover {
+  color: var(--gray-900);
+  background: var(--gray-100);
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--accent-orange);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Utility Classes (used in the component) */
+.text-orange {
+  color: var(--accent-orange);
+}
+
+.text-green {
+  color: var(--accent-green);
+}
+
+.text-red {
+  color: var(--accent-red);
+}
+
+.text-blue {
+  color: var(--accent-blue);
+}
+
+/* Scrollbar Styling */
+.playerModalContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.playerModalContent::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 4px;
+}
+
+.playerModalContent::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 4px;
+}
+
+.playerModalContent::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .playerModalContent {
+    padding: 24px;
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .playerStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .playerStatCard {
+    padding: 16px 12px;
+  }
+  
+  .playerStatNumber {
+    font-size: 24px;
+  }
+  
+  .playerAvatar {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  
+  .playerDetails h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .playerModalContent {
+    padding: 20px;
+  }
+  
+  .playerHeader {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .closeModal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+  
+  .playerStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .playerStatCard {
+    padding: 12px 8px;
+  }
+  
+  .playerStatNumber {
+    font-size: 20px;
+  }
+  
+  .playerStatLabel {
+    font-size: 9px;
+  }
+  
+  .matchItem {
+    padding: 8px;
+  }
+  
+  .matchOutcome {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+}
